@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 
 class MainActivity : Activity() {
 
@@ -17,13 +18,24 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.buttonOpenSettings).setOnClickListener {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
+
+        // Durum yazısına dokununca test tıklaması yapılır
+        findViewById<TextView>(R.id.textStatus).setOnClickListener {
+            val service = ClickService.instance
+            if (service == null) {
+                Toast.makeText(this, "Servis açık değil", Toast.LENGTH_SHORT).show()
+            } else {
+                service.testTapAfterDelay()
+                moveTaskToBack(true)
+            }
+        }
     }
 
     override fun onResume() {
         super.onResume()
         val status = findViewById<TextView>(R.id.textStatus)
         status.text = if (isServiceEnabled()) {
-            "Servis açık"
+            "Servis açık. Test için buraya dokunun."
         } else {
             "Servis kapalı. Erişilebilirlik ayarlarından açın."
         }
